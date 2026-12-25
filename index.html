@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Muhammad Sajjad</title>
-<meta name="claude:search" content="The personal portfolio website of Muhammad Sajjad, a final-year computer science student at UET Peshawar interested in health data analytics. It shows his background, education with logos, his Theirworld Global Youth Ambassador role, software projects, certificates that open full size, skills, a photo gallery and contact links. Deep teal and aqua with large photos. Also known as an online CV or student portfolio.">
+<meta name="claude:search" content="The personal portfolio website of Muhammad Sajjad, a final-year computer science student at UET Peshawar interested in health data analytics. It shows his background, education with logos, his Theirworld and Shaukat Khanum ambassador roles, software projects, certificates that open full size, skills, a photo gallery and contact links. Deep teal and aqua with large photos. Also known as an online CV or student portfolio.">
 <meta name="description" content="Muhammad Sajjad is a final-year BS Computer Science student at UET Peshawar, working on health technology, AI and health data analytics.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22 role=%22img%22 aria-label=%22Muhammad Sajjad%22%3E%3Crect width=%22100%22 height=%22100%22 rx=%2224%22 fill=%22%234fdccb%22/%3E%3Cpath fill=%22%2304292d%22 d=%22M9.5 70.3V29.7H22.1L32.1 48.8L42.1 29.7H54.7V70.3H45.3V42.6L32 67.4L18.6 42.5V70.3ZM72.7 70.9Q67.8 70.9 63 69.1Q58.2 67.3 54.4 64.1L60 56.8Q63.7 59.9 66.8 61.2Q69.9 62.5 73.5 62.5Q75.8 62.5 77.4 62Q79 61.5 79.9 60.6Q80.8 59.7 80.8 58.5Q80.8 56.8 79.5 55.9Q78.2 55 75.1 54.5L66.2 52.9Q61.3 52 58.6 49.1Q56 46.2 56 41.8Q56 37.8 58 35Q60 32.1 63.7 30.6Q67.4 29.1 72.6 29.1Q77.1 29.1 81.7 30.7Q86.3 32.2 89.6 34.9L84.4 42.3Q78.1 37.5 71.9 37.5Q69.9 37.5 68.4 37.9Q66.9 38.3 66.1 39.1Q65.3 39.9 65.3 41Q65.3 42.5 66.5 43.3Q67.6 44.1 70.2 44.6L78.6 46Q84.4 46.9 87.5 49.9Q90.5 52.8 90.5 57.5Q90.5 61.7 88.4 64.6Q86.2 67.6 82.2 69.3Q78.2 70.9 72.7 70.9Z%22/%3E%3C/svg%3E">
@@ -110,8 +110,9 @@ h1{font-size:clamp(42px,6vw,76px);line-height:1}
 <style>
 #ambassador{background:var(--indigo);color:#fff}.amb{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(30px,6vw,84px);align-items:center}
 .amb .lg{background:#fff;border-radius:24px;padding:clamp(30px,5vw,60px);display:grid;place-items:center}.amb .lg img{width:min(330px,100%);height:auto}
-.now{display:inline-block;background:var(--brick);color:var(--on);font-weight:600;padding:4px 16px;border-radius:99px;margin-bottom:18px}.amb p{color:#d2ecea;margin-top:16px;max-width:60ch}.amb .btn{margin-top:26px}
-@media(max-width:760px){.amb{grid-template-columns:1fr}}
+.now{display:inline-block;background:var(--brick);color:var(--on);font-weight:600;padding:4px 16px;border-radius:99px;margin-bottom:18px}.amb p{color:#d2ecea;margin-top:16px;max-width:60ch}.amb .btn{margin-top:26px}.two-role{grid-template-columns:minmax(0,7fr) minmax(0,5fr);margin-top:clamp(44px,6vw,76px);padding-top:clamp(44px,6vw,76px);border-top:1px solid #2c7a7f}
+.award{padding:0;border:0;border-radius:24px;overflow:hidden;background:none;cursor:zoom-in;width:100%;max-width:440px;justify-self:end;transition:transform .22s}.award:hover{transform:translateY(-6px)}.award img{width:100%;height:auto}
+@media(max-width:760px){.amb{grid-template-columns:1fr}.award{justify-self:start}}
 </style>
 <section class="band" id="ambassador"><div class="in amb">
 <div class="lg"><img src="img/logo-theirworld.webp" width="410" height="226" alt="Theirworld logo" loading="lazy"></div>
@@ -119,6 +120,11 @@ h1{font-size:clamp(42px,6vw,76px);line-height:1}
 <p>I'm a Global Youth Ambassador for <em class="org">Theirworld</em>, a children's charity working to end the global education crisis. Its ambassadors are a worldwide network of young people who speak up for every child's right to learn.</p>
 <p>I studied in Karachi, Swat and Peshawar, so I care about good schooling reaching every community, including the one I come from in Shangla.</p>
 <a class="btn alt" href="https://theirworld.org/global-youth-ambassador/" target="_blank" rel="noopener">About the programme</a></div>
+</div>
+<div class="in amb two-role"><div><span class="now">November 2024</span><h2>Student Ambassador, Shaukat Khanum Hospital</h2>
+<p>I served as a Student Ambassador for <em class="org">Shaukat Khanum Memorial Cancer Hospital and Research Centre, Peshawar</em>.</p>
+<p>I was named Student Ambassador of the Month in recognition of my dedication, hard work and passion.</p></div>
+<button type="button" class="award" id="a1"><img src="img/award-skm-900.webp" srcset="img/award-skm-480.webp 480w, img/award-skm-900.webp 900w" sizes="(max-width:760px) 88vw, 34vw" data-full="img/award-skm.jpg" width="1200" height="1200" alt="Shaukat Khanum Student Ambassador of the Month award for Muhammad Sajjad" loading="lazy" decoding="async"></button>
 </div></section>
 
 <style>
@@ -229,7 +235,7 @@ footer{background:#033136;color:var(--sky);padding:24px max(5vw,18px)}footer .in
 const $=i=>document.getElementById(i),v=$('view');
 let cs=[],at=0;
 const put=i=>{at=(i+cs.length)%cs.length;const s=cs[at].querySelector('img');$('big').src=s.dataset.full;$('big').alt=s.alt};
-['.certs button','.gal button'].forEach(q=>{const g=[...document.querySelectorAll(q)];g.forEach((b,i)=>b.addEventListener('click',()=>{cs=g;put(i);v.showModal()}))});
+['.certs button','.gal button','.award'].forEach(q=>{const g=[...document.querySelectorAll(q)];g.forEach((b,i)=>b.addEventListener('click',()=>{cs=g;put(i);$('prev').hidden=$('next').hidden=g.length<2;v.showModal()}))});
 $('prev').addEventListener('click',()=>put(at-1));$('next').addEventListener('click',()=>put(at+1));
 v.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')put(at-1);if(e.key==='ArrowRight')put(at+1)});
 const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;

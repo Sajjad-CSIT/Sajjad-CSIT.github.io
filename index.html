@@ -30,6 +30,13 @@ img{max-width:100%;display:block}a{color:inherit}
 <body>
 
 <style>
+.verse{background:#033136;color:var(--brick);display:flex;flex-wrap:wrap;justify-content:center;align-items:center;column-gap:30px;margin:0;padding:1px 18px 7px;font:700 17px/2.3 "Noto Nastaliq Urdu","Jameel Noori Nastaleeq",serif;text-align:center}
+.verse cite{font-style:normal;font-size:13px;color:#d2ecea}
+@media(max-width:600px){.verse{font-size:15px;flex-direction:column;line-height:2.15}.verse cite{font-size:12px;line-height:1.9}}
+</style>
+<p class="verse" lang="ur" dir="rtl"><span>ہو مرا کام غریبوں کی حمایت کرنا</span><span>دردمندوں سے ضعیفوں سے محبت کرنا</span><cite>علامہ محمد اقبال</cite></p>
+
+<style>
 header{position:sticky;top:0;z-index:5;background:var(--indigo);color:#fff}
 header .in{display:flex;align-items:center;min-height:70px;padding:0 max(2vw,18px);max-width:1320px;gap:20px}
 .logo{display:flex;align-items:center;gap:12px;margin-right:auto;text-decoration:none;font:800 20px/1 "Red Hat Display",sans-serif}
@@ -48,7 +55,7 @@ details nav{position:absolute;right:0;top:54px;flex-direction:column;width:210px
 
 <main>
 <style>
-#home{background:var(--indigo);color:#fff;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);min-height:min(700px,calc(100vh - 70px))}
+#home{background:var(--indigo);color:#fff;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);min-height:min(700px,calc(100vh - 118px))}
 .hi{align-self:center;padding:56px clamp(24px,5vw,80px) 56px max(5vw,18px);justify-self:end;width:100%;max-width:700px}
 h1{font-size:clamp(42px,6vw,76px);line-height:1}
 .hi .l2{font:600 clamp(21px,2.4vw,29px)/1.28 "Red Hat Display",sans-serif;color:var(--sky);margin-top:20px;text-wrap:balance}
@@ -83,16 +90,6 @@ h1{font-size:clamp(42px,6vw,76px);line-height:1}
 <p>Today I'm in the Department of Computer Science and Information Technology at UET Peshawar. I build health and safety applications, and I keep learning through national and international programmes in AI and leadership.</p></div>
 <img src="img/steps.jpg" width="581" height="800" alt="Muhammad Sajjad sitting on marble steps in a navy blazer and tartan scarf" loading="lazy">
 </div></section>
-
-<style>
-.verse{background:var(--indigo);color:#fff;text-align:center}.verse blockquote{margin:0}
-.verse [lang=ur]{font:700 clamp(16px,5.4vw,54px)/2.35 "Noto Nastaliq Urdu","Jameel Noori Nastaleeq",serif;color:var(--brick)}.verse [lang=ur] span{display:block}
-.verse .en{font-size:19px;color:#d2ecea;max-width:52ch;margin:22px auto 0;text-wrap:balance}.verse cite{display:block;margin-top:14px;font-style:normal;font-weight:600}
-</style>
-<section class="band verse" aria-label="A verse by Allama Iqbal"><blockquote class="in">
-<p lang="ur" dir="rtl"><span>ہو مرا کام غریبوں کی حمایت کرنا</span><span>دردمندوں سے ضعیفوں سے محبت کرنا</span></p>
-<p class="en">May my work be to stand by the poor, and to love those who are weak and in pain.</p>
-<cite>Allama Muhammad Iqbal, Bachay ki Dua</cite></blockquote></section>
 
 <style>
 .edu{margin-top:44px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0}
@@ -225,7 +222,7 @@ const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
 if(!calm){['Exploring health data analytics to support better care','Creating simple AI tools that people can understand','Speaking up for every child\u2019s right to education'].forEach(t=>{const e=document.createElement('span');e.textContent=t;e.setAttribute('aria-hidden','true');$('say').append(e)});
 const ls=[...$('say').children];let k=0;const tm=setInterval(()=>{ls[k%4].classList.remove('on');k++;ls[k%4].classList.add('on');if(k===8)clearInterval(tm)},3200)}
 // sections rise in as you reach them
-if(!calm&&'IntersectionObserver'in window){const els=[...document.querySelectorAll('.about>*,.edu li,.amb>*,.feat>*,.two article,.certs li,.sk>div,.gal li,.verse .in>*,.con>*')].filter(e=>e.getBoundingClientRect().top>innerHeight);
+if(!calm&&'IntersectionObserver'in window){const els=[...document.querySelectorAll('.about>*,.edu li,.amb>*,.feat>*,.two article,.certs li,.sk>div,.gal li,.con>*')].filter(e=>e.getBoundingClientRect().top>innerHeight);
 const io=new IntersectionObserver(x=>x.forEach(e=>{if(e.isIntersecting){const t=e.target,d=[...t.parentNode.children].indexOf(t)%4*90;io.unobserve(t);setTimeout(()=>{t.classList.add('come');t.classList.remove('wait')},d)}}),{rootMargin:'0px 0px -8% 0px'});
 els.forEach(e=>{e.classList.add('wait');io.observe(e)})}
 // progress bar and current section in the menu

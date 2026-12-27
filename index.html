@@ -64,8 +64,12 @@ h1{font-size:clamp(42px,6vw,76px);line-height:1;letter-spacing:-.035em}
 #say{display:grid}#say span{grid-area:1/1;opacity:0;transform:translateY(14px);transition:opacity .5s,transform .5s}#say .on{opacity:1;transform:none}
 @keyframes up{from{opacity:0;transform:translateY(26px)}}.hi>*{animation:up .7s backwards}.hi .l2{animation-delay:.12s}.hi .l3{animation-delay:.24s}.hi .cta{animation-delay:.36s}
 @keyframes wipe{from{clip-path:inset(0 0 0 100%)}}.shot img{animation:wipe .9s cubic-bezier(.2,.7,.2,1) backwards}
-.wait{opacity:0;transform:translateY(34px)}.come{transition:opacity .7s,transform .7s}
-.btn,.two article,.certs button,.edu .mk span{transition:transform .22s,background .22s,box-shadow .22s}.btn:hover{transform:translateY(-3px)}.two article:hover,.certs button:hover,.edu li:hover .mk span{transform:translateY(-6px);box-shadow:0 14px 30px #00151233}
+.wait{opacity:0;transform:translateY(38px)}.come{transition:opacity .75s,transform .75s cubic-bezier(.2,.8,.2,1)}img.wait{transform:translateY(38px) scale(.94)}.sk li.wait,.ft li.wait{transform:translateX(-26px)}.ints li.wait,.edu .mk.wait{transform:scale(.7)}
+#net{position:absolute;inset:0;width:100%;height:100%}#home{position:relative;overflow:clip}.hi{position:relative;z-index:1}#home .shot{z-index:1}
+h1 .w{display:inline-block;white-space:nowrap}h1 .w i{display:inline-block;font-style:normal;animation:rise .75s cubic-bezier(.2,.9,.25,1.15) backwards;animation-delay:calc(var(--i)*38ms)}@keyframes rise{from{opacity:0;transform:translateY(.7em) rotate(9deg)}}
+#still{position:absolute;right:16px;bottom:16px;min-height:44px;padding:0 16px;border:0;border-radius:99px;background:#00211ecc;color:#fff;font:600 15px Outfit,sans-serif;cursor:pointer}#still:hover{background:#00211e}
+@supports(animation-timeline:scroll()){@media(prefers-reduced-motion:no-preference){@keyframes drift{to{translate:0 70px}}.shot{overflow:clip}.shot img{animation:wipe .9s cubic-bezier(.2,.7,.2,1) backwards,drift linear both;animation-timeline:auto,scroll();animation-range:normal,0 760px}}}
+.btn,.two article,.certs button,.edu .mk span,.gal button,.fr{transition:transform .22s,background .22s,box-shadow .22s}.btn:hover{transform:translateY(-3px)}.two article:hover,.certs button:hover,.edu li:hover .mk span{transform:translateY(-6px);box-shadow:0 14px 30px #00151233}
 .hi .l3{color:#dae8e2;margin-top:16px;max-width:48ch}
 .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
 .shot{position:relative}.shot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 18%}
@@ -74,9 +78,10 @@ h1{font-size:clamp(42px,6vw,76px);line-height:1;letter-spacing:-.035em}
 @media(max-width:760px){#home{grid-template-columns:1fr}.shot{aspect-ratio:1/1.05;order:-1}.hi{padding:34px 18px 42px}.strip ul{grid-template-columns:1fr}}@media(min-width:761px) and (max-width:1000px){.strip ul{grid-template-columns:1fr 1fr}}
 </style>
 <section id="home">
+<canvas id="net" aria-hidden="true"></canvas>
 <div class="hi"><h1>Muhammad Sajjad</h1><p class="l2" id="say"><span class="on">Computer science student building technology for better health</span></p><p class="l3">I'm in the final year of BS Computer Science at <em class="org">UET Peshawar</em>, and my main interest is health data analytics. I am open to internships, research and projects in health technology, AI and data.</p>
 <div class="cta"><a class="btn" href="#projects">See my projects</a><a class="btn alt" href="Muhammad-Sajjad-Resume.pdf" target="_blank" rel="noopener">View resume (PDF)</a><a class="btn alt" href="#contact">Contact me</a></div></div>
-<div class="shot"><img src="img/portrait-front-900.webp" srcset="img/portrait-front-480.webp 480w, img/portrait-front-900.webp 900w" sizes="(max-width:760px) 100vw, 47vw" decoding="async" fetchpriority="high" width="900" height="1126" alt="Muhammad Sajjad in a white shirt and indigo waistcoat, in front of a red-brick building with domes"></div>
+<div class="shot"><img src="img/portrait-front-900.webp" srcset="img/portrait-front-480.webp 480w, img/portrait-front-900.webp 900w" sizes="(max-width:760px) 100vw, 47vw" decoding="async" fetchpriority="high" width="900" height="1126" alt="Muhammad Sajjad in a white shirt and indigo waistcoat, in front of a red-brick building with domes"><button type="button" id="still" hidden>Pause motion</button></div>
 </section>
 
 <style>
@@ -115,7 +120,12 @@ h1{font-size:clamp(42px,6vw,76px);line-height:1;letter-spacing:-.035em}
 @keyframes walk{to{transform:translateX(100%)}}
 .ft{align-items:start}.ft li{padding:10px 0;border-top:1px solid #3f645f}.ft h4{margin:0;padding-top:10px;border-top:1px solid #3f645f;font:700 18px/1.4 Outfit,sans-serif}.ft h4+p{margin:4px 0 16px}
 @media(max-width:760px){.hd,.ft{grid-template-columns:1fr}.flow{grid-template-columns:1fr;gap:18px;text-align:left}.flow li{display:flex;align-items:center;gap:16px;padding:0}.flow span{width:58px;height:58px;margin:0;border-radius:17px}.flow svg{width:30px}
-.flow .run{left:28px;right:auto;top:29px;bottom:29px;width:3px;height:auto;display:block}.run i{left:-5px;top:0;width:13px;height:100%}@keyframes walk{to{transform:translateY(100%)}}}
+.run .pt{left:-6px;top:calc(var(--p)*100% - 7px)}.flow .run{left:28px;right:auto;top:29px;bottom:29px;width:3px;height:auto;display:block}.run i{left:-5px;top:0;width:13px;height:100%}@keyframes walk{to{transform:translateY(100%)}}}
+.flow span{position:relative}.flow b{position:absolute;top:-10px;right:-10px;min-width:30px;height:30px;padding:0 8px;display:grid;place-items:center;border-radius:99px;background:#fff;color:#00312c;font:700 15px/1 Outfit,sans-serif;font-variant-numeric:tabular-nums;transition:background .3s,transform .3s}.flow b.busy{background:var(--brick);transform:scale(1.18)}
+.run .pt{--d:0;width:15px;height:15px;top:-6px;left:calc(var(--p)*100% - 7px);border-radius:50%;background:var(--brick);animation:none!important;transition:left .9s ease-in-out,top .9s ease-in-out,opacity .3s}.run .pt::before{content:none!important}
+.sim{display:flex;flex-wrap:wrap;align-items:center;gap:12px 26px;padding:18px 22px;margin-bottom:clamp(28px,4vw,44px);border-radius:18px;background:#0c443d}.sim[hidden]{display:none}.sim div{display:flex;align-items:center;gap:10px;font-weight:600}.sim button{width:44px;height:44px;border:0;border-radius:50%;background:var(--brick);color:var(--on);font:700 24px/1 Outfit,sans-serif;cursor:pointer;transition:transform .15s}.sim button:hover{transform:scale(1.08)}.sim button:active{transform:scale(.92)}.sim button:disabled{opacity:.4;cursor:default;transform:none}.sim output{min-width:1.2ch;text-align:center;font-size:22px;font-variant-numeric:tabular-nums}.sim #msg{color:var(--brick);font-weight:600}.sim small{flex-basis:100%;font-size:15px;color:#c4ddd4}
+.fr{display:grid;border-radius:12px;overflow:hidden;box-shadow:0 0 0 1px var(--line)}.fr img{grid-area:1/1;aspect-ratio:1268/800;object-fit:cover;object-position:0 0;box-shadow:none;border-radius:0}.fr img+img,.fr.go img{opacity:0;transform:scale(1.04);transition:opacity .6s,transform .9s}.fr.go img.on{opacity:1;transform:none}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.tabs button{position:relative;overflow:hidden;min-height:44px;padding:0 16px;border:0;border-radius:99px;background:var(--soft);box-shadow:inset 0 0 0 1px var(--line);color:var(--ink);font:600 15px Outfit,sans-serif;cursor:pointer}.tabs [aria-pressed=true]{background:var(--indigo);color:#fff}.tabs button::after{content:"";position:absolute;left:0;right:0;bottom:0;height:4px;background:var(--brick);transform:scaleX(0);transform-origin:0 0}.tabs.auto [aria-pressed=true]::after{animation:fill 4s linear forwards}@keyframes fill{to{transform:none}}
 .feat{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(28px,5vw,64px);align-items:center;margin-top:44px}
 .feat img{border-radius:12px;box-shadow:0 0 0 1px var(--line);width:100%;height:auto}
 .feat h3{font-size:clamp(27px,3vw,36px)}.feat p{margin-top:12px;color:var(--mute)}.feat ul{margin-top:16px}.feat li{padding:9px 0;border-top:1px solid var(--line)}
@@ -131,9 +141,10 @@ h1{font-size:clamp(42px,6vw,76px);line-height:1;letter-spacing:-.035em}
 <article class="hs"><div class="hd"><div><p class="tags"><span>Final Year Project</span><span class="ol">In progress</span></p><h3>HospitalSim</h3><p class="sub">Virtual Hospital Simulation and Decision-Support System</p></div>
 <p>A web-based system that simulates how patients move through a hospital, from registration to discharge. It is designed to help healthcare administrators understand patient flow, find bottlenecks and plan doctors, nurses and beds better.</p></div>
 <ol class="flow" aria-label="Patient journey in HospitalSim"><li><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H6zM9 11h7M9 15h7"/></svg></span>Registration</li><li><span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>Waiting queue</li><li><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3v5a4 4 0 0 0 8 0V3M10 12v3a5 5 0 0 0 9 2M19 13.500v0"/><circle cx="19" cy="14.500" r="2"/></svg></span>Doctor consultation</li><li><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3l-5-9V3M8 15h8"/></svg></span>Laboratory</li><li><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7M6 10v10h12V10M9 15l2 2 4-4"/></svg></span>Discharge</li><li class="run" aria-hidden="true"><i></i><i></i><i></i></li></ol>
+<div class="sim" id="sim" hidden><div>Doctors on duty <button type="button" id="less" aria-label="One doctor fewer">−</button><output id="docs">2</output><button type="button" id="more" aria-label="One doctor more">+</button></div><div>Waiting <output id="wq">0</output></div><div>Discharged <output id="dn">0</output></div><span id="msg"></span><small>Try it: change the number of doctors and watch the queue. This is a small illustration of the idea, not the project itself.</small></div>
 <div class="ft"><ul><li>Patient flow and queue simulation</li><li>Hospital resource planning and management</li><li>Doctor, nurse and bed utilization analysis</li><li>Waiting times and operational bottlenecks</li><li>Data-driven decision support for healthcare planning</li></ul>
 <div><h4>My role</h4><p>Responsible for development, as part of a team</p><h4>Technologies</h4><p>Python, Flask, HTML, CSS, JavaScript and SQL</p></div></div></article>
-<div class="feat"><img src="img/cardioguard-1268.webp" srcset="img/cardioguard-640.webp 640w, img/cardioguard-1268.webp 1268w" sizes="(max-width:760px) 92vw, 54vw" decoding="async" width="1268" height="800" alt="Home page of CardioGuard AI, with the headline Protect Your Heart with CardioGuard AI" loading="lazy">
+<div class="feat"><div><div class="fr" id="fr"><img src="img/cardioguard-1268.webp" srcset="img/cardioguard-640.webp 640w, img/cardioguard-1268.webp 1268w" sizes="(max-width:760px) 92vw, 54vw" decoding="async" width="1268" height="800" alt="Home page of CardioGuard AI, with the headline Protect Your Heart with CardioGuard AI" loading="lazy"></div><div class="tabs" id="tabs"></div></div>
 <div><h3>CardioGuard AI</h3><p class="meta">July 2026 · Live</p><p>A web app that teaches people about heart health in simple language. It is for education only and does not replace a doctor.</p>
 <ul><li><b>My role:</b> built and deployed the app</li><li>AI assistant instructed to educate, never to diagnose or prescribe</li><li>Heart risk check based on age, smoking, blood pressure and diabetes, and a BMI calculator</li><li>Finder for hospitals and clinics within 10 km, using OpenStreetMap data</li></ul>
 <p class="tech">Next.js, React, TypeScript, Tailwind CSS, Groq API with Llama 3.3</p>
@@ -149,8 +160,9 @@ h1{font-size:clamp(42px,6vw,76px);line-height:1;letter-spacing:-.035em}
 .edu{margin-top:44px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0}
 .edu li{position:relative;padding:0 26px 0 0}
 .edu .mk span{width:136px;height:136px;padding:12px;border-radius:20px;background:#fff;display:grid;place-items:center;box-shadow:0 0 0 1px var(--line)}.edu .mk img{width:112px;height:112px;object-fit:contain}
-.edu .yr{display:block;margin:20px 0 14px;padding-top:18px;border-top:4px solid light-dark(#00312c,#5d8f85);font-weight:600;color:var(--link);position:relative}
-.edu .yr::before{content:"";position:absolute;top:-11px;left:0;width:18px;height:18px;border-radius:50%;background:var(--brick)}
+.edu .yr{display:block;margin:20px 0 14px;padding-top:22px;font-weight:600;color:var(--link);position:relative}
+.edu .yr::after{content:"";position:absolute;inset:0 0 auto;height:4px;background:light-dark(#00312c,#5d8f85);transform-origin:0 0;transition:transform .9s .35s}.edu li.wait .yr::after{transform:scaleX(0)}
+.edu .yr::before{content:"";z-index:1;position:absolute;top:-7px;left:0;width:18px;height:18px;border-radius:50%;background:var(--brick)}
 .edu p{color:var(--mute);margin-top:8px}.edu strong{display:block;color:var(--ink);font-weight:600}
 @media(max-width:900px){.edu{grid-template-columns:1fr 1fr;gap:40px 0}}
 @media(max-width:520px){.edu{grid-template-columns:1fr}.edu li{padding:0}}
@@ -190,7 +202,7 @@ h1{font-size:clamp(42px,6vw,76px);line-height:1;letter-spacing:-.035em}
 .certs button{display:block;width:100%;padding:16px;border:0;border-radius:12px;background:light-dark(#d5e6de,#0c3f39);cursor:zoom-in}.certs button:hover{background:light-dark(#b9d5cb,#174c45)}
 .certs img{width:100%;height:clamp(190px,21vw,270px);object-fit:contain}.certs li:nth-child(-n+2) img{height:clamp(210px,29vw,360px)}
 .certs h3{margin-top:18px}.certs p{color:var(--mute);margin-top:6px}.certs time{display:block;color:var(--link);font-weight:600;margin-top:6px}
-dialog{border:0;padding:0;background:none;max-width:min(1200px,94vw);max-height:94vh}dialog::backdrop{background:#001512e6}
+@keyframes pop{from{opacity:0;transform:scale(.93)}}dialog[open]{animation:pop .35s cubic-bezier(.2,.8,.2,1)}dialog{border:0;padding:0;background:none;max-width:min(1200px,94vw);max-height:94vh}dialog::backdrop{background:#001512e6}
 dialog img{max-width:100%;max-height:82vh;margin:auto;background:#fff}.vb{display:flex;gap:8px;margin-bottom:12px}#shut{margin-left:auto}dialog button{min-height:44px;padding:0 20px;border:0;border-radius:8px;background:#fff;color:#0b2b27;font:600 16px Outfit,sans-serif;cursor:pointer}
 @media(max-width:760px){.certs{grid-template-columns:1fr}.certs li,.certs li:nth-child(-n+2){grid-column:auto}.certs img,.certs li:nth-child(-n+2) img{height:auto;max-height:420px}}
 </style>
@@ -242,18 +254,52 @@ footer{background:#00211e;color:var(--sky);padding:24px max(5vw,18px)}footer .in
 {
 const $=i=>document.getElementById(i),v=$('view');
 let cs=[],at=0;
-const put=i=>{at=(i+cs.length)%cs.length;const s=cs[at].querySelector('img');$('big').src=s.dataset.full;$('big').alt=s.alt};
+const put=i=>{at=(i+cs.length)%cs.length;const s=cs[at].querySelector('img');$('big').src=s.dataset.full;$('big').alt=s.alt;if(!matchMedia('(prefers-reduced-motion: reduce)').matches)$('big').animate([{opacity:0,transform:'scale(.97)'},{opacity:1,transform:'none'}],{duration:280,easing:'ease-out'})};
 ['.certs button','.gal button','.award'].forEach(q=>{const g=[...document.querySelectorAll(q)];g.forEach((b,i)=>b.addEventListener('click',()=>{cs=g;put(i);$('prev').hidden=$('next').hidden=g.length<2;v.showModal()}))});
 $('prev').addEventListener('click',()=>put(at-1));$('next').addEventListener('click',()=>put(at+1));
 v.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')put(at-1);if(e.key==='ArrowRight')put(at+1)});
 const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
-// headline lines: two rounds, then it rests on the first
+// one switch pauses everything that moves by itself
+let run=!calm;const seen=(el,f)=>{if('IntersectionObserver'in window)new IntersectionObserver(x=>f(x[x.length-1].isIntersecting)).observe(el);else f(true)};
+if(!calm){const b=$('still');b.hidden=false;b.addEventListener('click',()=>{run=!run;b.textContent=run?'Pause motion':'Play motion';$('tabs').classList.toggle('auto',run&&auto)})}
+// name rises letter by letter
+if(!calm){const h=document.querySelector('h1'),t=h.textContent;let n=0;h.setAttribute('aria-label',t);h.style.animation='none';
+h.replaceChildren(...t.split(' ').flatMap((w,k)=>{const o=document.createElement('span');o.className='w';o.setAttribute('aria-hidden','true');[...w].forEach(c=>{const i=document.createElement('i');i.textContent=c;i.style.setProperty('--i',n++);o.append(i)});return k?[' ',o]:[o]}))}
+// headline lines
 if(!calm){['Exploring health data analytics to support better care','Creating simple AI tools that people can understand','Speaking up for every child\u2019s right to education'].forEach(t=>{const e=document.createElement('span');e.textContent=t;e.setAttribute('aria-hidden','true');$('say').append(e)});
-const ls=[...$('say').children];let k=0;const tm=setInterval(()=>{ls[k%4].classList.remove('on');k++;ls[k%4].classList.add('on');if(k===8)clearInterval(tm)},3200)}
+const ls=[...$('say').children];let k=0;setInterval(()=>{if(!run||document.hidden)return;ls[k].classList.remove('on');k=(k+1)%ls.length;ls[k].classList.add('on')},3400)}
+// drifting network behind the name; it leans towards the pointer
+if(!calm){const c=$('net'),x=c.getContext('2d'),home=$('home');let W,H,pts=[],vis=true,mx=-999,my=-999,on=false;
+const size=()=>{const q=Math.min(devicePixelRatio||1,2);W=home.clientWidth;H=home.clientHeight;c.width=W*q;c.height=H*q;x.setTransform(q,0,0,q,0,0);const n=Math.round(Math.min(80,W*H/13000));pts=Array.from({length:n},(_,i)=>({x:Math.random()*W,y:Math.random()*H,a:(Math.random()-.5)*.5,b:(Math.random()-.5)*.5,g:i%7===0}));draw()};
+const draw=()=>{x.clearRect(0,0,W,H);for(let i=0;i<pts.length;i++){const p=pts[i];for(let j=i+1;j<pts.length;j++){const o=pts[j],d=Math.hypot(p.x-o.x,p.y-o.y);if(d<130){x.strokeStyle=`rgba(127,167,158,${.32*(1-d/130)})`;x.beginPath();x.moveTo(p.x,p.y);x.lineTo(o.x,o.y);x.stroke()}}
+const m=Math.hypot(p.x-mx,p.y-my);if(m<170){x.strokeStyle=`rgba(255,179,42,${.6*(1-m/170)})`;x.beginPath();x.moveTo(p.x,p.y);x.lineTo(mx,my);x.stroke()}
+x.fillStyle=p.g?'rgba(255,179,42,.75)':'rgba(196,221,212,.4)';x.beginPath();x.arc(p.x,p.y,p.g?3.2:2,0,7);x.fill()}};
+const tick=()=>{if(!run||!vis||document.hidden){on=false;return}for(const p of pts){const dx=mx-p.x,dy=my-p.y,d=Math.hypot(dx,dy);if(d<170&&d>40){p.x+=dx*.004;p.y+=dy*.004}p.x+=p.a;p.y+=p.b;if(p.x<0||p.x>W)p.a*=-1;if(p.y<0||p.y>H)p.b*=-1;p.x=Math.max(0,Math.min(W,p.x));p.y=Math.max(0,Math.min(H,p.y))}draw();requestAnimationFrame(tick)};
+const go=()=>{if(!on&&run&&vis&&!document.hidden){on=true;requestAnimationFrame(tick)}};
+size();let ow=innerWidth;addEventListener('resize',()=>{if(innerWidth!==ow){ow=innerWidth;size()}});seen(home,v=>{vis=v;go()});document.addEventListener('visibilitychange',go);$('still').addEventListener('click',go);
+home.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;const b=home.getBoundingClientRect();mx=e.clientX-b.left;my=e.clientY-b.top});home.addEventListener('pointerleave',()=>{mx=my=-999})}
+// patient flow: a tiny queue model you can play with
+if(!calm){const line=document.querySelector('.flow .run'),bs=[...document.querySelectorAll('.flow li:not(.run) span')].map(e=>{const b=document.createElement('b');b.textContent=0;e.append(b);return b});
+line.replaceChildren();$('sim').hidden=false;let docs=2,ps=[],next=0,done=0,vis=false;const at=k=>ps.filter(p=>p.s===k).length;
+const move=(p,k,t)=>{p.s=k;p.t=t;p.e.style.setProperty('--p',k/4)};
+const show=()=>{bs.forEach((b,k)=>{const n=at(k);b.textContent=n;b.classList.toggle('busy',k===1&&n>5)});const w=at(1);$('wq').textContent=w;$('dn').textContent=done;$('docs').textContent=docs;$('less').disabled=docs<2;$('more').disabled=docs>4;$('msg').textContent=w>5?'Bottleneck: patients are waiting for a doctor':w>2?'The queue is building':'Patients are moving smoothly'};
+const step=dt=>{next-=dt;if(next<=0){next=1.2+Math.random();if(at(1)<15){const e=document.createElement('i');e.className='pt';e.style.setProperty('--p',0);line.append(e);ps.push({s:0,t:.9,e})}}
+for(const p of [...ps]){p.t-=dt;if(p.t>0)continue;if(p.s===0)move(p,1,.9);else if(p.s===1){if(at(2)<docs)move(p,2,3.9+Math.random()*.6)}else if(p.s===2)move(p,3,2);else if(p.s===3)move(p,4,1.5);else{p.e.remove();ps.splice(ps.indexOf(p),1);done++}}show()};
+seen(document.querySelector('.hs'),v=>vis=v);setInterval(()=>{if(run&&vis&&!document.hidden)step(.1)},100);
+$('less').addEventListener('click',()=>{docs=Math.max(1,docs-1);show()});$('more').addEventListener('click',()=>{docs=Math.min(5,docs+1);show()});for(let k=0;k<4;k++)step(1.3)}
+// real screens of CardioGuard AI, one after another
+let auto=true;{const fr=$('fr'),tb=$('tabs'),first=fr.querySelector('img');first.classList.add('on');
+const im=[first,...[['assistant','AI assistant page'],['risk','Heart risk assessment form'],['bmi','BMI calculator page']].map(([f,t])=>{const i=new Image(960,605);i.loading='lazy';i.decoding='async';i.src=`img/cardioguard-${f}.webp`;i.alt=t+' of CardioGuard AI';fr.append(i);return i})];
+let k=0,vis=false,left=40;const bt=['Home','AI assistant','Heart risk','BMI'].map((t,n)=>{const b=document.createElement('button');b.type='button';b.textContent=t;b.addEventListener('click',()=>{auto=false;tb.classList.remove('auto');pick(n)});tb.append(b);return b});
+const pick=n=>{k=n;left=40;im.forEach((e,j)=>{e.classList.toggle('on',j===n);e.setAttribute('aria-hidden',j!==n)});bt.forEach((b,j)=>b.setAttribute('aria-pressed',j===n))};
+fr.classList.add('go');pick(0);if(!calm)seen(fr,v=>{vis=v;left=40;tb.classList.toggle('auto',v&&auto&&run)});
+if(!calm)setInterval(()=>{if(auto&&run&&vis&&!document.hidden&&--left<=0)pick((k+1)%im.length)},100)}
 // sections rise in as you reach them
-if(!calm&&'IntersectionObserver'in window){const els=[...document.querySelectorAll('.about>*,.edu li,.amb>*,.feat>*,.two article,.hs,.certs li,.sk>div,.gal li,.con>*')].filter(e=>e.getBoundingClientRect().top>innerHeight);
-const io=new IntersectionObserver(x=>x.forEach(e=>{if(e.isIntersecting){const t=e.target,d=[...t.parentNode.children].indexOf(t)%4*90;io.unobserve(t);setTimeout(()=>{t.classList.add('come');t.classList.remove('wait')},d)}}),{rootMargin:'0px 0px -8% 0px'});
+if(!calm&&'IntersectionObserver'in window){const els=[...document.querySelectorAll('.band h2,.band .lead,.about p,.about>img,.int,.ints li,.strip li,.edu li,.amb>*,.feat>*,.two article,.hs,.ft li,.certs li,.sk h3,.sk li,.use,.gal li,.con>img,.con dl>div,#repos li')].filter(e=>e.getBoundingClientRect().top>innerHeight);
+const io=new IntersectionObserver(x=>x.forEach(e=>{if(e.isIntersecting){const t=e.target,d=[...t.parentNode.children].indexOf(t)%6*80;io.unobserve(t);setTimeout(()=>{t.classList.add('come');t.classList.remove('wait');setTimeout(()=>t.classList.remove('come'),1400)},d)}}),{rootMargin:'0px 0px -6% 0px'});
 els.forEach(e=>{e.classList.add('wait');io.observe(e)})}
+// cards tilt under a mouse
+if(!calm&&matchMedia('(hover:hover) and (pointer:fine)').matches)document.querySelectorAll('.certs button,.two article,.award,.gal button,.edu .mk span,.fr').forEach(e=>{e.addEventListener('pointermove',v=>{if(!run)return;const b=e.getBoundingClientRect(),a=(v.clientX-b.left)/b.width-.5,c=(v.clientY-b.top)/b.height-.5;e.style.transform=`perspective(900px) rotateY(${a*9}deg) rotateX(${-c*9}deg) translateY(-6px)`});e.addEventListener('pointerleave',()=>e.style.transform='')});
 // progress bar and current section in the menu
 const secs=[...document.querySelectorAll('main section[id]')],links=[...document.querySelectorAll('header nav a')];
 const mark=()=>{const h=document.documentElement,m=h.scrollHeight-innerHeight;$('bar').style.transform=`scaleX(${m>0?scrollY/m:0})`;

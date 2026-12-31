@@ -175,6 +175,11 @@ h1 .w{display:inline-block;white-space:nowrap}h1 .w i{display:inline-block;font-
 .edu .yr::after{content:"";position:absolute;inset:0 0 auto;height:4px;background:light-dark(#00312c,#5d8f85);transform-origin:0 0;transition:transform .9s .35s}.edu li.wait .yr::after{transform:scaleX(0)}
 .edu .yr::before{content:"";z-index:1;position:absolute;top:-7px;left:0;width:18px;height:18px;border-radius:50%;background:var(--brick)}
 .edu p{color:var(--mute);margin-top:8px}.edu strong{display:block;color:var(--ink);font-weight:600}
+.campus{display:grid;grid-template-columns:1fr 1fr;gap:clamp(16px,2vw,26px)}.campus{margin-top:clamp(40px,5vw,64px)}
+.pic{position:relative;overflow:hidden;border-radius:22px;background:#00312c;color:#fff}.pic img{width:100%;height:100%;object-fit:cover;transition:transform .7s cubic-bezier(.2,.8,.2,1)}.pic:hover img{transform:scale(1.045)}
+.pic figcaption{position:absolute;inset:auto 0 0;padding:64px clamp(18px,2.2vw,28px) clamp(16px,1.8vw,22px);background:linear-gradient(#00211e00,#00211ed9 58%,#00211ef2);line-height:1.4}.pic b{display:block;font-size:clamp(20px,2vw,24px);font-weight:600;line-height:1.25}.pic .tag{display:block;margin-bottom:4px;font-weight:600;color:var(--brick)}
+.campus .pic{aspect-ratio:550/246}
+@media(max-width:760px){.campus{grid-template-columns:1fr}.campus .pic{aspect-ratio:16/10}}
 @media(max-width:900px){.edu{grid-template-columns:1fr 1fr;gap:40px 0}}
 @media(max-width:520px){.edu{grid-template-columns:1fr}.edu li{padding:0}}
 </style>
@@ -185,7 +190,11 @@ h1 .w{display:inline-block;white-space:nowrap}h1 .w i{display:inline-block;font-
 <li><div class="mk"><span><img src="img/logo-gdc.webp" width="96" height="100" alt="Government Degree College Mingora logo"></span></div><span class="yr">2019 to 2021</span><h3>FSc Pre-Medical</h3><p><em class="org">Government Degree College</em><br>Mingora, Swat</p></li>
 <li><div class="mk"><span><img src="img/logo-alazhar.webp" width="154" height="168" alt="Al-Azhar Educational Institute logo"></span></div><span class="yr">2017 to 2019</span><h3>Matriculation</h3><p><em class="org">Al-Azhar Educational Institute</em><br>Mingora, Swat</p></li>
 <li><div class="mk"><span><img src="img/logo-decent.webp" width="420" height="389" alt="Decent Islamic Academy logo"></span></div><span class="yr">Before 2017</span><h3>Early schooling</h3><p><em class="org">Decent Islamic Academy</em><br>Karachi, Sindh</p></li>
-</ol></div></section>
+</ol>
+<div class="campus">
+<figure class="pic"><img src="img/campus-uet-1280.webp" srcset="img/campus-uet-640.webp 640w, img/campus-uet-1280.webp 1280w" sizes="(max-width:760px) 92vw, 45vw" width="1280" height="572" alt="Cream and brick-red building at UET Peshawar, with a garden and flower pots in front" loading="lazy" decoding="async"><figcaption><span class="tag">My university</span><b>UET Peshawar</b></figcaption></figure>
+<figure class="pic"><img src="img/campus-alazhar-550.webp" width="550" height="246" alt="Front of Al-Azhar Educational Institute, a grey three-storey building with blue windows, below a green hillside" loading="lazy" decoding="async"><figcaption><span class="tag">My matric school</span><b>Al-Azhar Educational Institute, Swat</b></figcaption></figure>
+</div></div></section>
 <div class="strip"><ul><li><b>BS Computer Science</b><em class="org">UET Peshawar</em>, final year</li><li><b>Health data analytics</b>With a pre-medical background</li><li><b>Global Youth Ambassador</b><em class="org">Theirworld</em>, current</li><li><b>Shangla, Khyber Pakhtunkhwa</b>Now studying in Peshawar</li></ul></div>
 
 <style>
@@ -306,7 +315,7 @@ fr.classList.add('go');pick(0);if(!calm){seen(fr,v=>{vis=v;left=40;tb.classList.
 deck($('kfr'),$('ktabs'),['Family tree','Who to test next','Urdu'],[['khandan-rank',1080,681,'KhandanScreen list of relatives to test next, and the risk for each future child'],['khandan-urdu',1080,681,'KhandanScreen in Urdu']]);
 deck($('fr'),$('tabs'),['Home','AI assistant','Heart risk','BMI'],[['cardioguard-assistant',960,605,'AI assistant page of CardioGuard AI'],['cardioguard-risk',960,605,'Heart risk assessment form of CardioGuard AI'],['cardioguard-bmi',960,605,'BMI calculator page of CardioGuard AI']]);
 // sections rise in as you reach them
-if(!calm&&'IntersectionObserver'in window){const els=[...document.querySelectorAll('.band h2,.band .lead,.about p,.about>img,.int,.ints li,.strip li,.edu li,.amb>*,.feat>*,.two article,.hs,.ft li,.certs li,.sk h3,.sk li,.use,.gal li,.con>img,.con dl>div,#repos li')].filter(e=>e.getBoundingClientRect().top>innerHeight);
+if(!calm&&'IntersectionObserver'in window){const els=[...document.querySelectorAll('.band h2,.band .lead,.about p,.about>img,.int,.ints li,.strip li,.edu li,.campus .pic,.amb>*,.feat>*,.two article,.hs,.ft li,.certs li,.sk h3,.sk li,.use,.gal li,.con>img,.con dl>div,#repos li')].filter(e=>e.getBoundingClientRect().top>innerHeight);
 const io=new IntersectionObserver(x=>x.forEach(e=>{if(e.isIntersecting){const t=e.target,d=[...t.parentNode.children].indexOf(t)%6*80;io.unobserve(t);setTimeout(()=>{t.classList.add('come');t.classList.remove('wait');setTimeout(()=>t.classList.remove('come'),1400)},d)}}),{rootMargin:'0px 0px -6% 0px'});
 els.forEach(e=>{e.classList.add('wait');io.observe(e)})}
 // cards tilt under a mouse

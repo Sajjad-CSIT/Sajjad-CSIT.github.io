@@ -97,6 +97,11 @@ h1 .w{display:inline-block;white-space:nowrap}h1 .w i{display:inline-block;font-
 <p>Today I'm in the Department of Computer Science and Information Technology at <em class="org">UET Peshawar</em>. I build health and safety applications, and I keep learning through national and international programmes in AI and leadership.</p>
 <h3 class="int">Research and career interests</h3><ul class="ints"><li>Health data analytics</li><li>Hospital simulation and decision support</li><li>Genetic screening tools</li><li>AI tools for health education</li></ul></div>
 <img src="img/photo-walkway-900.webp" srcset="img/photo-walkway-480.webp 480w, img/photo-walkway-900.webp 900w" sizes="(max-width:760px) 92vw, 38vw" decoding="async" width="1080" height="1350" alt="Muhammad Sajjad with folded arms on a garden path, in front of a red-brick building with domes" loading="lazy">
+</div>
+<div class="in"><h3 class="ph">Places that shaped me</h3>
+<div class="places">
+<figure class="pic"><button type="button" id="p1"><img src="img/place-karachi.svg" data-full="img/place-karachi.svg" width="1200" height="800" alt="Illustration of Mazar-e-Quaid in Karachi, a white marble mausoleum with a dome and a tall pointed arch" loading="lazy" decoding="async"></button><figcaption><span class="tag">Karachi, where I had my early schooling</span><b>Mazar-e-Quaid</b></figcaption></figure>
+<figure class="pic"><button type="button" id="p2"><img src="img/place-khyber-480.webp" data-full="img/place-khyber-480.webp" width="480" height="360" alt="Bab-e-Khyber, a stone gateway with two round towers joined by an arch" loading="lazy" decoding="async"></button><figcaption><span class="tag">Khyber Pakhtunkhwa, my home province</span><b>Bab-e-Khyber</b></figcaption></figure>
 </div></section>
 
 <style>
@@ -175,11 +180,14 @@ h1 .w{display:inline-block;white-space:nowrap}h1 .w i{display:inline-block;font-
 .edu .yr::after{content:"";position:absolute;inset:0 0 auto;height:4px;background:light-dark(#00312c,#5d8f85);transform-origin:0 0;transition:transform .9s .35s}.edu li.wait .yr::after{transform:scaleX(0)}
 .edu .yr::before{content:"";z-index:1;position:absolute;top:-7px;left:0;width:18px;height:18px;border-radius:50%;background:var(--brick)}
 .edu p{color:var(--mute);margin-top:8px}.edu strong{display:block;color:var(--ink);font-weight:600}
-.campus{display:grid;grid-template-columns:1fr 1fr;gap:clamp(16px,2vw,26px)}.campus{margin-top:clamp(40px,5vw,64px)}
-.pic{position:relative;overflow:hidden;border-radius:22px;background:#00312c;color:#fff}.pic img{width:100%;height:100%;object-fit:cover;transition:transform .7s cubic-bezier(.2,.8,.2,1)}.pic:hover img{transform:scale(1.045)}
-.pic figcaption{position:absolute;inset:auto 0 0;padding:64px clamp(18px,2.2vw,28px) clamp(16px,1.8vw,22px);background:linear-gradient(#00211e00,#00211ed9 58%,#00211ef2);line-height:1.4}.pic b{display:block;font-size:clamp(20px,2vw,24px);font-weight:600;line-height:1.25}.pic .tag{display:block;margin-bottom:4px;font-weight:600;color:var(--brick)}
-.campus .pic{aspect-ratio:550/246}
-@media(max-width:760px){.campus{grid-template-columns:1fr}.campus .pic{aspect-ratio:16/10}}
+.campus{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(12px,1.6vw,20px);margin-top:clamp(40px,5vw,64px)}.campus .pic:first-child{grid-row:span 2}.campus .pic+.pic{aspect-ratio:583/261}
+.pic{position:relative;overflow:hidden;border-radius:22px;background:#00312c;color:#fff;transition:box-shadow .3s}.pic:hover{box-shadow:0 18px 38px #00151244}.pic button{position:absolute;inset:0;width:100%;height:100%;padding:0;border:0;border-radius:inherit;overflow:hidden;background:none;cursor:zoom-in}.pic button:focus-visible{outline-offset:-5px}.pic img{position:absolute;left:0;top:-5%;width:100%;height:110%;object-fit:cover;transition:scale .7s cubic-bezier(.2,.8,.2,1)}.pic:hover img{scale:1.05}
+.pic figcaption{position:absolute;border-radius:0 0 22px 22px;pointer-events:none;inset:auto 0 0;padding:64px clamp(18px,2.2vw,28px) clamp(16px,1.8vw,22px);background:linear-gradient(#00211e00,#00211ed9 58%,#00211ef2);line-height:1.4;transition:padding .35s}.pic:hover figcaption{padding-bottom:clamp(22px,2.4vw,30px)}.pic b{display:block;font-size:clamp(19px,1.9vw,24px);font-weight:600;line-height:1.25}.pic .tag{display:block;margin-bottom:4px;font-weight:600;color:var(--brick)}
+@supports(animation-timeline:view()){@media(prefers-reduced-motion:no-preference){@keyframes pan{from{translate:0 -4%}to{translate:0 4%}}.pic img{animation:pan linear both;animation-timeline:view()}}}
+.campus .pic+.pic img{top:0;height:100%;animation:none}.campus .pic+.pic figcaption{padding-top:38px;background:linear-gradient(#00211e00,#00211ecc 55%,#00211ef0)}
+.places{display:grid;grid-template-columns:1fr 1fr;gap:clamp(12px,1.6vw,20px)}.places .pic{aspect-ratio:3/2}.ph{font-size:clamp(25px,3vw,34px);margin:clamp(48px,6vw,80px) 0 24px}
+@media(max-width:1000px){.campus{grid-template-columns:1fr 1fr}.campus .pic:first-child{grid-area:auto/span 2;aspect-ratio:2/1}.campus .pic+.pic{aspect-ratio:16/9}}
+@media(max-width:760px){.campus,.places{grid-template-columns:1fr}.campus .pic:first-child,.places .pic{grid-area:auto;aspect-ratio:3/2}.campus .pic+.pic{aspect-ratio:16/10}}
 @media(max-width:900px){.edu{grid-template-columns:1fr 1fr;gap:40px 0}}
 @media(max-width:520px){.edu{grid-template-columns:1fr}.edu li{padding:0}}
 </style>
@@ -192,8 +200,9 @@ h1 .w{display:inline-block;white-space:nowrap}h1 .w i{display:inline-block;font-
 <li><div class="mk"><span><img src="img/logo-decent.webp" width="420" height="389" alt="Decent Islamic Academy logo"></span></div><span class="yr">Before 2017</span><h3>Early schooling</h3><p><em class="org">Decent Islamic Academy</em><br>Karachi, Sindh</p></li>
 </ol>
 <div class="campus">
-<figure class="pic"><img src="img/campus-uet-1280.webp" srcset="img/campus-uet-640.webp 640w, img/campus-uet-1280.webp 1280w" sizes="(max-width:760px) 92vw, 45vw" width="1280" height="572" alt="Cream and brick-red building at UET Peshawar, with a garden and flower pots in front" loading="lazy" decoding="async"><figcaption><span class="tag">My university</span><b>UET Peshawar</b></figcaption></figure>
-<figure class="pic"><img src="img/campus-alazhar-550.webp" width="550" height="246" alt="Front of Al-Azhar Educational Institute, a grey three-storey building with blue windows, below a green hillside" loading="lazy" decoding="async"><figcaption><span class="tag">My matric school</span><b>Al-Azhar Educational Institute, Swat</b></figcaption></figure>
+<figure class="pic"><button type="button" id="e1"><img src="img/uet-1080.webp" srcset="img/uet-640.webp 640w, img/uet-1080.webp 1080w" sizes="(max-width:760px) 92vw, 53vw" data-full="img/uet-full.webp" width="1080" height="720" alt="Cream and brick-red building at UET Peshawar, with a garden and flower pots in front" loading="lazy" decoding="async"></button><figcaption><span class="tag">My university</span><b>UET Peshawar</b></figcaption></figure>
+<figure class="pic"><button type="button" id="e2"><img src="img/campus-gdc-583.webp" data-full="img/gdc-full.webp" width="583" height="261" alt="Red-brick buildings and lawns of Government Degree College Mingora in the evening" loading="lazy" decoding="async"></button><figcaption><span class="tag">My intermediate college</span><b>Government Degree College, Mingora</b></figcaption></figure>
+<figure class="pic"><button type="button" id="e3"><img src="img/campus-alazhar-550.webp" data-full="img/alazhar-full.webp" width="550" height="246" alt="Front of Al-Azhar Educational Institute, a grey three-storey building with blue windows, below a green hillside" loading="lazy" decoding="async"></button><figcaption><span class="tag">My matric school</span><b>Al-Azhar Educational Institute, Swat</b></figcaption></figure>
 </div></div></section>
 <div class="strip"><ul><li><b>BS Computer Science</b><em class="org">UET Peshawar</em>, final year</li><li><b>Health data analytics</b>With a pre-medical background</li><li><b>Global Youth Ambassador</b><em class="org">Theirworld</em>, current</li><li><b>Shangla, Khyber Pakhtunkhwa</b>Now studying in Peshawar</li></ul></div>
 
@@ -275,7 +284,7 @@ footer{background:#00211e;color:var(--sky);padding:24px max(5vw,18px)}footer .in
 const $=i=>document.getElementById(i),v=$('view');
 let cs=[],at=0;
 const put=i=>{at=(i+cs.length)%cs.length;const s=cs[at].querySelector('img');$('big').src=s.dataset.full;$('big').alt=s.alt;if(!matchMedia('(prefers-reduced-motion: reduce)').matches)$('big').animate([{opacity:0,transform:'scale(.97)'},{opacity:1,transform:'none'}],{duration:280,easing:'ease-out'})};
-['.certs button','.gal button','.award'].forEach(q=>{const g=[...document.querySelectorAll(q)];g.forEach((b,i)=>b.addEventListener('click',()=>{cs=g;put(i);$('prev').hidden=$('next').hidden=g.length<2;v.showModal()}))});
+['.certs button','.gal button','.campus button','.places button','.award'].forEach(q=>{const g=[...document.querySelectorAll(q)];g.forEach((b,i)=>b.addEventListener('click',()=>{cs=g;put(i);$('prev').hidden=$('next').hidden=g.length<2;v.showModal()}))});
 $('prev').addEventListener('click',()=>put(at-1));$('next').addEventListener('click',()=>put(at+1));
 v.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')put(at-1);if(e.key==='ArrowRight')put(at+1)});
 const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -315,7 +324,7 @@ fr.classList.add('go');pick(0);if(!calm){seen(fr,v=>{vis=v;left=40;tb.classList.
 deck($('kfr'),$('ktabs'),['Family tree','Who to test next','Urdu'],[['khandan-rank',1080,681,'KhandanScreen list of relatives to test next, and the risk for each future child'],['khandan-urdu',1080,681,'KhandanScreen in Urdu']]);
 deck($('fr'),$('tabs'),['Home','AI assistant','Heart risk','BMI'],[['cardioguard-assistant',960,605,'AI assistant page of CardioGuard AI'],['cardioguard-risk',960,605,'Heart risk assessment form of CardioGuard AI'],['cardioguard-bmi',960,605,'BMI calculator page of CardioGuard AI']]);
 // sections rise in as you reach them
-if(!calm&&'IntersectionObserver'in window){const els=[...document.querySelectorAll('.band h2,.band .lead,.about p,.about>img,.int,.ints li,.strip li,.edu li,.campus .pic,.amb>*,.feat>*,.two article,.hs,.ft li,.certs li,.sk h3,.sk li,.use,.gal li,.con>img,.con dl>div,#repos li')].filter(e=>e.getBoundingClientRect().top>innerHeight);
+if(!calm&&'IntersectionObserver'in window){const els=[...document.querySelectorAll('.band h2,.band .lead,.about p,.about>img,.int,.ints li,.strip li,.edu li,.campus .pic,.places .pic,.ph,.amb>*,.feat>*,.two article,.hs,.ft li,.certs li,.sk h3,.sk li,.use,.gal li,.con>img,.con dl>div,#repos li')].filter(e=>e.getBoundingClientRect().top>innerHeight);
 const io=new IntersectionObserver(x=>x.forEach(e=>{if(e.isIntersecting){const t=e.target,d=[...t.parentNode.children].indexOf(t)%6*80;io.unobserve(t);setTimeout(()=>{t.classList.add('come');t.classList.remove('wait');setTimeout(()=>t.classList.remove('come'),1400)},d)}}),{rootMargin:'0px 0px -6% 0px'});
 els.forEach(e=>{e.classList.add('wait');io.observe(e)})}
 // cards tilt under a mouse
